@@ -997,10 +997,10 @@ function tithiHtml(){
   const pos=(e/360*100).toFixed(2),ticks=Array.from({length:29},(_,i)=>`<i style="left:${((i+1)/30*100).toFixed(3)}%"></i>`).join('');
   const pct=Math.round((e-n*12)/12*100);
   return `<div class="tithi">
-    <div class="th-top"><span class="th-m">${adhik?'Adhik ':''}${purn}<small> month</small></span><span class="th-n"><b>${shukla?'Shukla':'Krishna'} ${name}</b> <small>· tithi ${n+1} of 30</small></span></div>
+    <div class="th-top"><span class="th-m">${adhik?'Adhik ':''}${masa}<small> month</small></span><span class="th-n"><b>${shukla?'Shukla':'Krishna'} ${name}</b> <small>· tithi ${n+1} of 30</small></span></div>
     <div class="th-bar" role="img" aria-label="Moon phase: ${shukla?'Shukla':'Krishna'} ${name}">${ticks}<span class="th-dot" style="left:${pos}%"></span></div>
     <div class="th-lab"><span>Amavasya</span><span>Purnima</span><span>Amavasya</span></div>
-    <div class="th-sub">Began ${fmt(startMs)} · ends ${fmt(endMs)} · ${pct}% done${purn!==masa?` · Amanta month: ${adhik?'Adhik ':''}${masa}`:''}</div>
+    <div class="th-sub">Began ${fmt(startMs)} · ends ${fmt(endMs)} · ${pct}% done${purn!==masa?` · Purnimanta (North India) calls it ${purn}`:''}</div>
   </div>`;
 }
 function renderBoard(){

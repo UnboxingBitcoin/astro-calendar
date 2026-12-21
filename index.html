@@ -1470,6 +1470,11 @@ const SYN={Mercury:115.88,Venus:583.92,Mars:779.94,Jupiter:398.88,Saturn:378.09,
 const ANOM={Mercury:87.97,Venus:224.70,Earth:365.26,Mars:686.98,Jupiter:4332.6,Saturn:10759,Uranus:30688,Neptune:60182,Pluto:90560};
 const HMB=['Sun','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto','Rahu','Ketu'];
 let HOME=null,homeLoading=false,hpRange='5';
+const PERG={Sun:365.256,Mercury:365.256,Venus:365.256,Mars:686.98,Jupiter:4332.59,Saturn:10759.2,Uranus:30688.5,Neptune:60182,Pluto:90560,Rahu:-6798.38,Ketu:-6798.38};
+const INNERPAIR={'Mercury|Sun':57.94,'Sun|Venus':291.96,'Mercury|Venus':144.57};
+// how often two bodies meet again: Mercury and Venus keep pace with the Sun on average, so with an outer body they follow the Sun's cycle
+function pairCycle(p,q){const k=[p,q].sort().join('|');if(INNERPAIR[k])return INNERPAIR[k];return 1/Math.abs(1/PERG[p]-1/PERG[q]);}
+function hmSpan(g){const f=x=>String(Math.round(x*10)/10);return g<60?(Math.round(g*2)/2)+' days':g>=270&&g<450?Math.round(g)+' days':g<700?f(g/30.44)+' months':(g<36525?f(g/365.25):String(Math.round(g/365.25)))+' years';}
 function hmGap(e){
   switch(e.T){
     case 'ing':return e.p==='Moon'?null:GEO[e.p]/12;
@@ -1478,7 +1483,7 @@ function hmGap(e){
     case 'orb':return e.p==='Moon'?27.55:ANOM[e.p];
     case 'lun':case 'sap':return 29.53;
     case 'ecl':return 182.6;
-    case 'asp':{const g=HOME&&HOME.gap;return g?(g[`${e.p}|${e.q}|${e.a}`]||g[`${e.q}|${e.p}|${e.a}`]||null):null;}
+    case 'asp':return pairCycle(e.p,e.q);
   }
   return null;
 }
@@ -1492,7 +1497,9 @@ function hmEvery(e){
   if(e.T==='ing'&&e.p==='Moon')return '';
   if(e.T==='ecl')return 'about every 6 months';
   const g=hmGap(e);if(!g)return '';
-  return 'about every '+(g<60||(g>=270&&g<450)?Math.round(g)+' days':g<700?Math.round(g/30.44)+' months':(g/365.25).toFixed(g<3650?1:0).replace(/\.0$/,'')+' years');
+  if(e.T==='ing')return `changes sign about every ${hmSpan(g)} · back in ${e.z==='s'?VED[e.s]:SIGNS[e.s]} after about ${hmSpan(GEO[e.p])}`;
+  if(e.T==='nak')return `changes nakshatra about every ${hmSpan(g)} · back in ${NAKS[e.k]} after about ${hmSpan(GEO[e.p])}`;
+  return 'about every '+hmSpan(g);
 }
 function hmWanted(e){
   if(e.T==='ing')return e.p!=='Chiron'&&e.p!=='Ketu';   // both zodiacs, each labelled

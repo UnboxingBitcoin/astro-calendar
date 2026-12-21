@@ -210,6 +210,36 @@ html[data-style=retro][data-theme=mono] .th-bar,html[data-style=retro][data-them
 .hm-key>span{padding:2px 8px;box-shadow:inset 4px 0 0 var(--hb,transparent);background:var(--hg,transparent)}
 .hm-key .hm-r{display:inline-block;padding:2px 8px;border:0}
 .hm-key .note{flex-basis:100%;margin-top:2px}
+/* calendar */
+#sec-cal{display:none}#sec-cal.on{display:grid;gap:14px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--rule)}
+.cal-wd{padding:4px 6px;font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--ink);text-align:center}
+.cal-c{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-height:86px;padding:3px 3px 5px;border:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);background:transparent;text-align:left;cursor:pointer;font:inherit;color:inherit;min-width:0}
+.cal-c:nth-child(7n){border-right:0}
+.cal-x{background:var(--paper);cursor:default}
+.cal-n{font:700 13px/1 var(--mono);align-self:flex-start;padding:3px 4px;margin-bottom:1px}
+.cal-c.today .cal-n{background:var(--alert);color:var(--on-alert);border-radius:50%;min-width:22px;text-align:center}
+.cal-c.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+.cal-e{display:block;font-size:11px;line-height:1.2;padding:1px 3px;overflow-wrap:anywhere;box-shadow:inset 2px 0 0 var(--hb,transparent);background:var(--hg,transparent)}
+.cal-e sup{font:600 8px/1 var(--mono);margin-left:1px}
+.cal-e.l1{--hg:rgba(226,140,20,.50);--hb:var(--alert);font-weight:700}
+.cal-e.l2{--hg:rgba(226,150,30,.34);--hb:rgba(200,110,0,.95);font-weight:600}
+.cal-e.l3{--hg:rgba(226,160,40,.22);--hb:rgba(200,120,0,.65);font-weight:600}
+.cal-e.l4{--hg:rgba(226,170,60,.12);--hb:rgba(200,130,0,.40)}
+.cal-e.l5{--hb:var(--rule)}
+.cal-e.l0{color:var(--muted)}
+.cal-nav .note{margin-left:auto}
+.chip:disabled{opacity:.4;cursor:default}
+@media (max-width:640px){
+  .cal-c{min-height:64px;padding:2px 1px 3px}
+  .cal-e{font-size:8.5px;line-height:1.15;padding:1px 1px 1px 2px;letter-spacing:-.01em}
+  .cal-n{font-size:11px;padding:2px 3px}
+  .cal-c.today .cal-n{min-width:18px}
+  .cal-wd{font-size:9px;padding:4px 0}
+  .cal-nav .note{margin-left:0;flex-basis:100%}
+}
+html[data-style=retro] .cal-wd{border-bottom:2px solid var(--r-line)}
+html[data-style=retro] .cal-c.sel{box-shadow:inset 0 0 0 2.5px var(--r-line)}
 /* compact recent list */
 .hm-sm{font-size:12px;max-height:46vh;overflow-y:auto}
 .hm-sm .hm-mo{font-size:14px;padding:8px 10px 4px}
@@ -662,7 +692,7 @@ footer{border-top:2px solid var(--ink);padding:12px 0;color:var(--muted);font-si
       <span><b>Krishna Mukh</b><small>Astro calendar · IST</small></span>
     </a>
     <nav aria-label="Sections">
-      <a href="#home">Events</a><a href="#feed">90 Days</a><a href="#rare">Rare</a><a href="#planets">Planets</a><a href="#eclipses">Eclipses</a><a href="#retrogrades">Retrogrades</a><a href="#positions">Positions</a><a href="#orbits">Perihelion</a><a href="#method">Method</a>
+      <a href="#home">Events</a><a href="#cal">Calendar</a><a href="#feed">90 Days</a><a href="#rare">Rare</a><a href="#planets">Planets</a><a href="#eclipses">Eclipses</a><a href="#retrogrades">Retrogrades</a><a href="#positions">Positions</a><a href="#orbits">Perihelion</a><a href="#method">Method</a>
     </nav>
     <div class="tools" style="display:flex;gap:8px;align-items:center"><div class="zod" role="group" aria-label="Zodiac">
       <button id="z-s" type="button" aria-pressed="true">Sidereal · Lahiri</button>
@@ -693,6 +723,17 @@ footer{border-top:2px solid var(--ink);padding:12px 0;color:var(--muted);font-si
       <div class="hm-key" id="hm-key"></div>
       <div id="hn-list" class="hm-list"></div>
     </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section id="sec-cal" class="sec">
+    <div class="panel">
+      <div class="ph"><h2 id="cal-title">Calendar</h2><span class="meta" id="cal-meta"></span></div>
+      <div class="ctrl cal-nav"><button class="chip" type="button" id="cal-prev" aria-label="Previous month">◀ Month</button><button class="chip" type="button" id="cal-today">Today</button><button class="chip" type="button" id="cal-next" aria-label="Next month">Month ▶</button>
+        <span class="note">S = sidereal, T = tropical. Colours as on Events: darkest = rarest.</span></div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+    <div class="panel"><div id="cal-day" class="hm-list"></div></div>
   </section>
 
   <!-- 90 DAYS -->
@@ -1533,7 +1574,7 @@ function loadHome(){
   if(HOME||homeLoading)return;homeLoading=true;
   const el=document.getElementById('d-home');
   (el?Promise.resolve(JSON.parse(el.textContent)):fetch('home.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}))
-  .then(a=>{HOME=a;homeLoading=false;renderHome();})
+  .then(a=>{HOME=a;homeLoading=false;renderHome();renderCal();})
   .catch(e=>{homeLoading=false;$('hn-list').innerHTML=`<div class="empty">Could not load the event list (${esc(e.message)}). Reload to try again.</div>`;});
 }
 function renderHome(){
@@ -1552,8 +1593,51 @@ function renderHome(){
   const box=$('hp-list');box.scrollTop=box.scrollHeight;
 }
 
+// ---- Calendar (month grid, every event written in its day box) ----
+const NAKS_S=NAKS.map(n=>n.replace(/^Purva /,'P.').replace(/^Uttara /,'U.'));
+const SIGN3=['Ari','Tau','Gem','Can','Leo','Vir','Lib','Sco','Sag','Cap','Aqu','Pis'];
+const PGC=Object.assign({Earth:'⊕'},PG);
+let calMonth=null,calDay=null;
+function calShort(e){
+  const g=p=>PGC[p]+V;
+  switch(e.T){
+    case 'ing':return `${g(e.p)}→${e.z==='s'?VED[e.s]:SIGN3[e.s]}<sup>${e.z==='s'?'S':'T'}</sup>`;
+    case 'nak':return `${g(e.p)} ${NAKS_S[e.k]}`;
+    case 'stn':return `${g(e.p)}${e.r?'℞':' D'}`;
+    case 'asp':return `${g(e.p)}${e.a===0?'☌':'☍'}${g(e.q)}`;
+    case 'orb':return e.p==='Moon'?(e.k==='Perigee'?'☽ Perigee':'☽ Apogee'):`${g(e.p)} ${e.k==='Perihelion'?'Peri':'Aph'}`;
+    case 'lun':return e.x==='New'?'● New Moon':'○ Full Moon';
+    case 'ecl':return `◐ ${e.x} eclipse`;
+    case 'sap':return `${e.x==='S'?'Shukla':'Krishna'} Saptami`;
+  }
+  return '';
+}
+function renderCal(){
+  if(!HOME){loadHome();$('cal-grid').innerHTML='<div class="empty">Loading events…</div>';return;}
+  const today=istDate(new Date());
+  if(!calMonth)calMonth=today.slice(0,7);
+  if(!calDay)calDay=today;
+  const first=calMonth+'-01',nd=new Date(Date.UTC(+calMonth.slice(0,4),+calMonth.slice(5),0)).getUTCDate(),last=calMonth+'-'+pad(nd);
+  if(withPacks(first,last,$('cal-grid'),renderCal))return;
+  const list=hmEvents(first,last),by={};list.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
+  const lead=(new Date(first+'T00:00:00Z').getUTCDay()+6)%7;
+  let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<div class="cal-wd">${w}</div>`).join('');
+  for(let i=0;i<lead;i++)h+='<div class="cal-c cal-x"></div>';
+  for(let d=1;d<=nd;d++){const ds=calMonth+'-'+pad(d),ev=by[ds]||[];
+    h+=`<button type="button" class="cal-c${ds===today?' today':''}${ds===calDay?' sel':''}" data-d="${ds}"><span class="cal-n">${d}</span>${ev.map(e=>`<span class="cal-e l${hmLevel(e)}">${calShort(e)}</span>`).join('')}</button>`;}
+  const tail=(7-(lead+nd)%7)%7;for(let i=0;i<tail;i++)h+='<div class="cal-c cal-x"></div>';
+  $('cal-grid').innerHTML=h;
+  $('cal-grid').querySelectorAll('button.cal-c').forEach(b=>b.onclick=()=>{calDay=b.dataset.d;renderCal();if(window.innerWidth<900)$('cal-day').scrollIntoView({behavior:'smooth',block:'start'});});
+  $('cal-title').textContent=`${MONL[+calMonth.slice(5)-1]} ${calMonth.slice(0,4)}`;
+  $('cal-meta').textContent=`${list.length} events · tap a day for times`;
+  const dl=calDay.slice(0,7)===calMonth?(by[calDay]||[]):hmEvents(calDay,calDay);
+  $('cal-day').innerHTML=dl.length?hmHtml(dl,nowJD(),today,calDay===today).replace(/<h3 class="hm-mo">.*?<\/h3>/,''):`<div class="hm-dh"><span>${fmtDate(calDay)}</span></div><div class="empty">No events on this day.</div>`;
+  $('cal-prev').disabled=calMonth<='2023-11';$('cal-next').disabled=calMonth>='2040-12';
+}
+function calShift(n){const t=new Date(calMonth+'-01T00:00:00Z');t.setUTCMonth(t.getUTCMonth()+n);calMonth=t.toISOString().slice(0,7);renderCal();}
+
 // ---- routing ----
-const SECS=['home','feed','rare','planets','eclipses','retrogrades','positions','orbits','method'];
+const SECS=['home','cal','feed','rare','planets','eclipses','retrogrades','positions','orbits','method'];
 let curSec=null,swipeDir=0;
 function route(){
   const h=(location.hash||'#home').slice(1),cur=SECS.includes(h)?h:'home';
@@ -1614,7 +1698,7 @@ let swipeAnim=false;
   main.addEventListener('touchcancel',()=>{if(drag&&el){set('translateX(0)','1','transform .25s ease-out,opacity .25s');const c=el;setTimeout(()=>clear(c),260);}tracking=false;drag=false;},{passive:true});
 })();
 let feedReady=false;
-function renderAll(){renderHome();renderBoard();renderTicker();if(feedReady)renderFeed();renderPlanet();renderEclipses();if(RARE)renderRare();renderRetro();renderPositions();renderOrbits();}
+function renderAll(){renderHome();if(HOME)renderCal();renderBoard();renderTicker();if(feedReady)renderFeed();renderPlanet();renderEclipses();if(RARE)renderRare();renderRetro();renderPositions();renderOrbits();}
 function setZ(z){Z=z;try{localStorage.setItem('skyops-z',z);}catch(e){}$('z-s').setAttribute('aria-pressed',z==='s');$('z-t').setAttribute('aria-pressed',z==='t');renderAll();}
 
 Promise.resolve().then(()=>JSON.parse(document.getElementById('d-data').textContent)).then(data=>{
@@ -1633,6 +1717,7 @@ Promise.resolve().then(()=>JSON.parse(document.getElementById('d-data').textCont
   $('pos-prev').onclick=()=>{$('pos-date').value=addDays($('pos-date').value,-1);renderPositions();};
   $('pos-next').onclick=()=>{$('pos-date').value=addDays($('pos-date').value,1);renderPositions();};
   $('pos-today').onclick=()=>{$('pos-date').value=istDate(new Date());renderPositions();};
+  $('cal-prev').onclick=()=>calShift(-1);$('cal-next').onclick=()=>calShift(1);$('cal-today').onclick=()=>{const t=istDate(new Date());calMonth=t.slice(0,7);calDay=t;renderCal();};
   $('hp-range').onchange=()=>{hpRange=$('hp-range').value;renderHome();};
   renderFeedFilters();renderPlPick();setZ(Z);route();
   $('feed').innerHTML='<div class="empty">Scroll down to load the next 90 days…</div>';

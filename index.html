@@ -181,6 +181,55 @@ html[data-style=retro][data-theme=mono] .th-bar,html[data-style=retro][data-them
 @keyframes inL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
 .sec.in-r{animation:inR .22s ease-out}.sec.in-l{animation:inL .22s ease-out}
 @media (prefers-reduced-motion:reduce){.sec.in-r,.sec.in-l{animation:none}}
+/* ---- Events (home): day-by-day list, highlighted by how rarely each event comes round ---- */
+#sec-home{display:none}#sec-home.on{display:grid;gap:14px}
+.hm-list{font-size:14px}
+.hm-mo{margin:0;padding:12px 12px 6px;font:700 18px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;border-top:1px solid var(--ink)}
+.hm-list>.hm-mo:first-child{border-top:0}
+.hm-dh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:5px 12px;background:var(--ink);color:var(--paper);font:600 13px/1.25 var(--sans)}
+.hm-dh small{font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.hm-dh.today{background:var(--alert);color:var(--on-alert)}
+.hm-r{display:grid;grid-template-columns:76px 108px minmax(0,1fr) minmax(0,38%);gap:10px;align-items:baseline;padding:5px 12px;border-bottom:1px solid var(--rule);box-shadow:inset 4px 0 0 var(--hb,transparent);background:var(--hg,transparent)}
+.hm-t{font:600 12.5px/1.3 var(--mono);white-space:nowrap}
+.hm-k{font:500 10.5px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.hm-e{line-height:1.35}
+.hm-d{font-size:12px;color:var(--muted);line-height:1.35}
+.hm-d .sg{font-size:11px;padding:0 4px}
+.hm-r.l1,.hm-r.l2,.hm-r.l3{font-weight:600}.hm-r.l1 .hm-e{font-weight:700}
+.hm-r.l1{--hg:rgba(226,140,20,.50);--hb:var(--alert)}
+.hm-r.l2{--hg:rgba(226,150,30,.34);--hb:rgba(200,110,0,.95)}
+.hm-r.l3{--hg:rgba(226,160,40,.22);--hb:rgba(200,120,0,.65)}
+.hm-r.l4{--hg:rgba(226,170,60,.12);--hb:rgba(200,130,0,.40)}
+.hm-r.l5{--hb:var(--rule)}
+.hm-r.l0 .hm-e,.hm-r.l0 .hm-t{color:var(--muted);font-weight:400}
+.hm-r.past{opacity:.55}
+.hm-now{display:flex;align-items:center;gap:8px;padding:4px 12px;font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--alert)}
+.hm-now::after{content:"";flex:1;height:2px;background:var(--alert)}
+.hm-key{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid var(--rule);font-size:11.5px;align-items:center}
+.hm-key>span{padding:2px 8px;box-shadow:inset 4px 0 0 var(--hb,transparent);background:var(--hg,transparent)}
+.hm-key .hm-r{display:inline-block;padding:2px 8px;border:0}
+.hm-key .note{flex-basis:100%;margin-top:2px}
+/* compact recent list */
+.hm-sm{font-size:12px;max-height:46vh;overflow-y:auto}
+.hm-sm .hm-mo{font-size:14px;padding:8px 10px 4px}
+.hm-sm .hm-dh{padding:2px 10px;font-size:11.5px}
+.hm-sm .hm-r{grid-template-columns:62px 92px minmax(0,1fr) minmax(0,34%);gap:8px;padding:2px 10px}
+.hm-sm .hm-t{font-size:11px}.hm-sm .hm-k{font-size:9.5px}.hm-sm .hm-d{font-size:11px}
+.hm-past .ph h2{font-size:15px}
+@media (max-width:640px){
+  .hm-r{grid-template-columns:64px minmax(0,1fr);gap:1px 10px;padding:6px 10px}
+  .hm-r .hm-t{grid-row:1/span 3}
+  .hm-r .hm-k{grid-column:2}.hm-r .hm-e{grid-column:2}.hm-r .hm-d{grid-column:2}
+  .hm-sm .hm-r{grid-template-columns:56px minmax(0,1fr);padding:3px 10px}
+  .hm-sm .hm-k{display:none}
+  .hm-dh{padding:5px 10px}
+}
+html[data-mode=night] .hm-r.l1,html[data-style=retro][data-theme=night] .hm-r.l1,html[data-style=retro][data-theme=noir] .hm-r.l1{--hg:rgba(230,150,40,.45)}
+html[data-style=retro] .hm-dh{background:var(--r-line);color:var(--r-card)}
+html[data-style=retro] .hm-dh.today{background:var(--r-pop);color:var(--r-onpop)}
+html[data-style=retro] .hm-mo{border-top:2.5px solid var(--r-line);font:700 13px/1.2 var(--mono);letter-spacing:.1em}
+html[data-style=retro] .hm-r{border-bottom:1.5px dashed var(--r-hair)}
+html[data-style=retro][data-theme=mono] .hm-r.l1,html[data-style=retro][data-theme=noir] .hm-r.l1{--hb:var(--r-line)}
 .swipe-hint{display:none}
 @media (hover:none) and (pointer:coarse){.swipe-hint{display:block;text-align:center;font:500 11px/1 var(--mono);letter-spacing:.08em;color:var(--muted);padding:8px 0 0}}
 @media (max-width:640px){
@@ -612,7 +661,7 @@ footer{border-top:2px solid var(--ink);padding:12px 0;color:var(--muted);font-si
       <span><b>Krishna Mukh</b><small>Astro calendar · IST</small></span>
     </a>
     <nav aria-label="Sections">
-      <a href="#feed">90 Days</a><a href="#rare">Rare</a><a href="#planets">Planets</a><a href="#eclipses">Eclipses</a><a href="#retrogrades">Retrogrades</a><a href="#positions">Positions</a><a href="#orbits">Perihelion</a><a href="#method">Method</a>
+      <a href="#home">Events</a><a href="#feed">90 Days</a><a href="#rare">Rare</a><a href="#planets">Planets</a><a href="#eclipses">Eclipses</a><a href="#retrogrades">Retrogrades</a><a href="#positions">Positions</a><a href="#orbits">Perihelion</a><a href="#method">Method</a>
     </nav>
     <div class="tools" style="display:flex;gap:8px;align-items:center"><div class="zod" role="group" aria-label="Zodiac">
       <button id="z-s" type="button" aria-pressed="true">Sidereal · Lahiri</button>
@@ -630,6 +679,20 @@ footer{border-top:2px solid var(--ink);padding:12px 0;color:var(--muted);font-si
 <main class="wrap">
   <div class="swipe-hint">← swipe to change tab →</div>
   <div id="loading" class="loading">Loading ephemeris data…</div>
+
+  <!-- EVENTS (home) -->
+  <section id="sec-home" class="sec">
+    <div class="panel hm-past">
+      <div class="ph"><h2>Recent</h2><span class="meta" id="hp-meta"></span></div>
+      <div class="ctrl"><label for="hp-range">Show</label><select id="hp-range"><option value="5">Last 5 days</option><option value="1m">Last 1 month</option><option value="6m">Last 6 months</option></select></div>
+      <div id="hp-list" class="hm-list hm-sm"></div>
+    </div>
+    <div class="panel">
+      <div class="ph"><h2>Next 6 months</h2><span class="meta" id="hn-meta"></span></div>
+      <div class="hm-key" id="hm-key"></div>
+      <div id="hn-list" class="hm-list"></div>
+    </div>
+  </section>
 
   <!-- 90 DAYS -->
   <section id="sec-feed" class="sec grid">
@@ -1355,11 +1418,140 @@ function renderOrbits(){
   $('mo-meta').textContent=`${fmtDate(f)} → ${fmtDate(t)} · ${mo.length} events`;
 }
 
+// ---- Events (home page) ----
+// Highlight level = how often that same kind of event comes round for that body:
+// 1: over a year · 2: 9-12 months · 3: 6-9 months (eclipses go here) · 4: 35 days to 6 months · 5: under 35 days · 0: Moon sign changes (no highlight)
+const NAKS=['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
+const NAKL=['Ketu','Venus','Sun','Moon','Mars','Rahu','Jupiter','Saturn','Mercury'];
+const GEO={Sun:365.256,Mercury:365.256,Venus:365.256,Mars:686.98,Jupiter:4332.59,Saturn:10759.2,Uranus:30688.5,Neptune:60182,Pluto:90560,Rahu:6798.38,Ketu:6798.38};
+const SYN={Mercury:115.88,Venus:583.92,Mars:779.94,Jupiter:398.88,Saturn:378.09,Uranus:369.66,Neptune:367.49,Pluto:366.73};
+const ANOM={Mercury:87.97,Venus:224.70,Earth:365.26,Mars:686.98,Jupiter:4332.6,Saturn:10759,Uranus:30688,Neptune:60182,Pluto:90560};
+const HMB=['Sun','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto','Rahu','Ketu'];
+let HOME=null,homeLoading=false,hpRange='5';
+function hmGap(e){
+  switch(e.T){
+    case 'ing':return e.p==='Moon'?null:GEO[e.p]/12;
+    case 'nak':return GEO[e.p]/27;
+    case 'stn':return SYN[e.p];
+    case 'orb':return e.p==='Moon'?27.55:ANOM[e.p];
+    case 'lun':case 'sap':return 29.53;
+    case 'ecl':return 182.6;
+    case 'asp':{const g=HOME&&HOME.gap;return g?(g[`${e.p}|${e.q}|${e.a}`]||g[`${e.q}|${e.p}|${e.a}`]||null):null;}
+  }
+  return null;
+}
+function hmLevel(e){
+  if(e.T==='ing'&&e.p==='Moon')return 0;
+  if(e.T==='ecl')return 3;               // eclipses count as 6-month events
+  const g=hmGap(e);if(g==null)return 5;
+  return g>365?1:g>270?2:g>=180?3:g>=35?4:5;
+}
+function hmEvery(e){
+  if(e.T==='ing'&&e.p==='Moon')return '';
+  if(e.T==='ecl')return 'about every 6 months';
+  const g=hmGap(e);if(!g)return '';
+  return 'about every '+(g<60||(g>=270&&g<450)?Math.round(g)+' days':g<700?Math.round(g/30.44)+' months':(g/365.25).toFixed(g<3650?1:0).replace(/\.0$/,'')+' years');
+}
+function hmWanted(e){
+  if(e.T==='ing')return e.z===Z&&e.p!=='Chiron'&&e.p!=='Ketu';
+  if(e.T==='stn')return e.p!=='Chiron';
+  if(e.T==='asp')return (e.a===0||e.a===180)&&HMB.includes(e.p)&&HMB.includes(e.q)&&!(e.a===180&&(e.q==='Rahu'||e.q==='Ketu'));
+  return e.T==='lun'||e.T==='ecl';
+}
+function hmEvents(f,t){ // f,t = IST dates, inclusive
+  const out=EV.filter(e=>e.d>=f&&e.d<=t&&hmWanted(e));
+  (D.orb||[]).forEach(o=>{if(o.d>=f&&o.d<=t&&o.p!=='Chiron')out.push(Object.assign({T:'orb'},o));});
+  HOME.nak.forEach(([j,d,h,p,k,r])=>{if(d>=f&&d<=t)out.push({T:'nak',j,d,h,p,k,r});});
+  HOME.sap.forEach(([j,d,h,x,j2,d2,h2])=>{if(d>=f&&d<=t)out.push({T:'sap',j,d,h,x,d2,h2});});
+  return out.sort((a,b)=>a.j-b.j);
+}
+function hmKind(e){
+  switch(e.T){
+    case 'ing':return e.p==='Moon'?'Moon sign':e.p==='Rahu'?'Rahu/Ketu':'Sign change';
+    case 'nak':return 'Nakshatra';
+    case 'stn':return e.r?'Retrograde':'Direct';
+    case 'asp':return e.q==='Rahu'||e.q==='Ketu'?'Rahu/Ketu':e.a===0?'Conjunction':'Opposition';
+    case 'orb':return e.k;
+    case 'lun':return e.x+' Moon';
+    case 'ecl':return 'Eclipse';
+    case 'sap':return 'Tithi';
+  }
+}
+function hmText(e){
+  switch(e.T){
+    case 'ing':{const re=e.r&&e.p!=='Rahu'?'re-enters':'enters';
+      return `${PG[e.p]+V} ${e.p} ${re} ${sname(e.s)}${e.p==='Rahu'?` <span class="sub">(Ketu enters ${sname((e.s+6)%12)})</span>`:''}`;}
+    case 'nak':return `${PG[e.p]+V} ${e.p} ${e.r?'moves back into':'enters'} ${NAKS[e.k]} nakshatra`;
+    case 'stn':return `${PG[e.p]+V} ${e.p} turns ${e.r?'retrograde ℞':'direct'}`;
+    case 'asp':{
+      if(e.q==='Rahu')return `${PG[e.p]+V} ${e.p} conjunct Rahu <span class="sub">(opposite Ketu)</span>`;
+      if(e.q==='Ketu')return `${PG[e.p]+V} ${e.p} conjunct Ketu <span class="sub">(opposite Rahu)</span>`;
+      return `${PG[e.p]+V} ${e.p} ${e.a===0?'conjunct':'opposite'} ${PG[e.q]+V} ${e.q}`;}
+    case 'orb':return e.p==='Moon'?`☽${V} Moon at ${e.k.toLowerCase()} <span class="sub">(${e.k==='Perigee'?'closest':'farthest'})</span>`:`${(PGX[e.p]||'')+V} ${e.p} at ${e.k.toLowerCase()}`;
+    case 'lun':return e.x==='New'?'New Moon (Amavasya)':'Full Moon (Purnima)';
+    case 'ecl':return `${e.k} ${e.x.toLowerCase()} eclipse`;
+    case 'sap':return `${e.x==='S'?'Shukla':'Krishna'} Saptami begins`;
+  }
+}
+function hmDetail(e){
+  const x=[];
+  switch(e.T){
+    case 'ing':if(Z==='s'&&e.p==='Sun')x.push(`${VED[e.s]} Sankranti`);if(e.r&&e.p!=='Rahu')x.push('while retrograde');break;
+    case 'nak':x.push(`no. ${e.k+1} of 27 · lord ${NAKL[e.k%9]}`);break;
+    case 'stn':x.push('at '+posHtml(lonOf(e)));break;
+    case 'asp':x.push(e.q==='Rahu'||e.q==='Ketu'?'at '+posHtml(lonOf(e)):`${posHtml(lonOf(e))} / ${posHtml(lonOf(e,1))}`);break;
+    case 'orb':x.push(e.p==='Moon'?e.km.toLocaleString('en-IN')+' km':e.r.toFixed(3)+' AU');break;
+    case 'lun':case 'ecl':x.push('at '+posHtml(lonOf(e)));break;
+    case 'sap':x.push(`until ${wday(e.d2)} ${+e.d2.slice(8)} ${MON[+e.d2.slice(5,7)-1]}, ${t12(e.h2)}`);break;
+  }
+  const ev=hmEvery(e);if(ev)x.push(ev);
+  return x.join(' · ');
+}
+const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function hmHtml(list,nj,today,withNow){
+  let html='',mo=null,dy=null,nowDone=!withNow;
+  for(const e of list){
+    const m=e.d.slice(0,7);
+    if(m!==mo){mo=m;html+=`<h3 class="hm-mo">${MONL[+m.slice(5)-1]} ${m.slice(0,4)}</h3>`;}
+    if(e.d!==dy){dy=e.d;const n=Math.round((Date.parse(e.d)-Date.parse(today))/864e5);
+      const rel=n===0?'Today':n===1?'Tomorrow':n===-1?'Yesterday':n>0?'in '+n+' days':-n+' days ago';
+      const dt=new Date(e.d+'T00:00:00Z');
+      html+=`<div class="hm-dh${n===0?' today':''}"><span>${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][dt.getUTCDay()]} ${+e.d.slice(8)} ${MONL[+e.d.slice(5,7)-1]} ${e.d.slice(0,4)}</span><small>${rel}</small></div>`;}
+    if(!nowDone&&e.j>nj){const p=istParts(new Date());html+=`<div class="hm-now">Now · ${t12(pad(p.H)+':'+pad(p.M))}</div>`;nowDone=true;}
+    const lv=hmLevel(e);
+    html+=`<div class="hm-r l${lv}${e.j<nj?' past':''}"><span class="hm-t">${e.h?t12(e.h):'all day'}</span><span class="hm-k">${hmKind(e)}</span><span class="hm-e">${hmText(e)}</span><span class="hm-d">${hmDetail(e)}</span></div>`;
+  }
+  return html;
+}
+function hmMonths(d,n){const t=new Date(d+'T00:00:00Z');t.setUTCMonth(t.getUTCMonth()+n);return t.toISOString().slice(0,10);}
+function loadHome(){
+  if(HOME||homeLoading)return;homeLoading=true;
+  const el=document.getElementById('d-home');
+  (el?Promise.resolve(JSON.parse(el.textContent)):fetch('home.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}))
+  .then(a=>{HOME=a;homeLoading=false;renderHome();})
+  .catch(e=>{homeLoading=false;$('hn-list').innerHTML=`<div class="empty">Could not load the event list (${esc(e.message)}). Reload to try again.</div>`;});
+}
+function renderHome(){
+  if(!HOME){loadHome();$('hn-list').innerHTML='<div class="empty">Loading events…</div>';return;}
+  const today=istDate(new Date()),nj=nowJD(),end=addDays(hmMonths(today,6),-1);
+  const pf=hpRange==='5'?addDays(today,-5):hmMonths(today,hpRange==='1m'?-1:-6),pt=addDays(today,-1);
+  if(withPacks(pf,end,$('hn-list'),renderHome))return;
+  $('hm-key').innerHTML='<b>Highlight</b> by how often the event comes round:'+
+    [[1,'Over a year'],[2,'9–12 months'],[3,'6–9 months · eclipses'],[4,'35 days–6 months'],[5,'Under 35 days'],[0,'Moon sign change']].map(([l,t])=>`<span class="hm-r l${l}">${t}</span>`).join('')+
+    `<span class="note">Times IST. ${Z==='s'?'Sidereal (Lahiri)':'Tropical'} signs, nakshatras always sidereal. Rahu/Ketu = mean node. Tabs above have each planet, retrogrades, perihelion and rare events in full.</span>`;
+  const up=hmEvents(today,end),past=hmEvents(pf,pt);
+  $('hn-list').innerHTML=hmHtml(up,nj,today,true)||'<div class="empty">No events in this range.</div>';
+  $('hn-meta').textContent=`${fmtDate(today)} → ${fmtDate(end)} · ${up.length} events`;
+  $('hp-list').innerHTML=hmHtml(past,nj,today,false)||'<div class="empty">No events in this range.</div>';
+  $('hp-meta').textContent=`${fmtDate(pf)} → ${fmtDate(pt)} · ${past.length} events`;
+  const box=$('hp-list');box.scrollTop=box.scrollHeight;
+}
+
 // ---- routing ----
-const SECS=['feed','rare','planets','eclipses','retrogrades','positions','orbits','method'];
+const SECS=['home','feed','rare','planets','eclipses','retrogrades','positions','orbits','method'];
 let curSec=null,swipeDir=0;
 function route(){
-  const h=(location.hash||'#feed').slice(1),cur=SECS.includes(h)?h:'feed';
+  const h=(location.hash||'#home').slice(1),cur=SECS.includes(h)?h:'home';
   const dir=swipeDir||(curSec?Math.sign(SECS.indexOf(cur)-SECS.indexOf(curSec)):0);swipeDir=0;
   SECS.forEach(s=>{const el=$('sec-'+s);el.classList.toggle('on',s===cur);el.classList.remove('in-l','in-r');});
   if(curSec&&cur!==curSec&&dir&&!swipeAnim){const el=$('sec-'+cur);void el.offsetWidth;el.classList.add(dir>0?'in-r':'in-l');}
@@ -1382,7 +1574,7 @@ let swipeAnim=false;
   main.addEventListener('touchstart',e=>{
     if(e.touches.length!==1){tracking=false;return;}
     const t=e.touches[0];x0=lx=t.clientX;y0=t.clientY;lt=performance.now();v=0;axis=null;drag=false;tracking=true;
-    sc=scroller(e.target);el=$('sec-'+(curSec||'feed'));w=main.clientWidth||window.innerWidth;
+    sc=scroller(e.target);el=$('sec-'+(curSec||'home'));w=main.clientWidth||window.innerWidth;
   },{passive:true});
   main.addEventListener('touchmove',e=>{
     if(!tracking)return;const t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;
@@ -1393,13 +1585,13 @@ let swipeAnim=false;
     if(!drag)return;
     e.preventDefault();
     const now=performance.now();v=(t.clientX-lx)/Math.max(1,now-lt);lx=t.clientX;lt=now;
-    const i=SECS.indexOf(curSec||'feed'),edge=(dx>0&&i===0)||(dx<0&&i===SECS.length-1);
+    const i=SECS.indexOf(curSec||'home'),edge=(dx>0&&i===0)||(dx<0&&i===SECS.length-1);
     const d=edge?dx/3.5:dx;
     set(`translateX(${d}px)`,String(1-Math.min(.35,Math.abs(d)/w*.6)));
   },{passive:false});
   const end=()=>{
     if(!tracking||!drag){tracking=false;return;}tracking=false;drag=false;
-    const dx=lx-x0,i=SECS.indexOf(curSec||'feed'),dir=dx<0?1:-1,j=i+dir;
+    const dx=lx-x0,i=SECS.indexOf(curSec||'home'),dir=dx<0?1:-1,j=i+dir;
     const commit=j>=0&&j<SECS.length&&(Math.abs(dx)>w*.22||(Math.abs(v)>.45&&Math.abs(dx)>30&&Math.sign(v)===Math.sign(dx)));
     const cur=el;
     if(!commit){set('translateX(0)','1','transform .32s cubic-bezier(.2,.9,.3,1.15),opacity .25s');setTimeout(()=>clear(cur),340);return;}
@@ -1417,7 +1609,7 @@ let swipeAnim=false;
   main.addEventListener('touchcancel',()=>{if(drag&&el){set('translateX(0)','1','transform .25s ease-out,opacity .25s');const c=el;setTimeout(()=>clear(c),260);}tracking=false;drag=false;},{passive:true});
 })();
 let feedReady=false;
-function renderAll(){renderBoard();renderTicker();if(feedReady)renderFeed();renderPlanet();renderEclipses();if(RARE)renderRare();renderRetro();renderPositions();renderOrbits();}
+function renderAll(){renderHome();renderBoard();renderTicker();if(feedReady)renderFeed();renderPlanet();renderEclipses();if(RARE)renderRare();renderRetro();renderPositions();renderOrbits();}
 function setZ(z){Z=z;try{localStorage.setItem('skyops-z',z);}catch(e){}$('z-s').setAttribute('aria-pressed',z==='s');$('z-t').setAttribute('aria-pressed',z==='t');renderAll();}
 
 Promise.resolve().then(()=>JSON.parse(document.getElementById('d-data').textContent)).then(data=>{
@@ -1436,6 +1628,7 @@ Promise.resolve().then(()=>JSON.parse(document.getElementById('d-data').textCont
   $('pos-prev').onclick=()=>{$('pos-date').value=addDays($('pos-date').value,-1);renderPositions();};
   $('pos-next').onclick=()=>{$('pos-date').value=addDays($('pos-date').value,1);renderPositions();};
   $('pos-today').onclick=()=>{$('pos-date').value=istDate(new Date());renderPositions();};
+  $('hp-range').onchange=()=>{hpRange=$('hp-range').value;renderHome();};
   renderFeedFilters();renderPlPick();setZ(Z);route();
   $('feed').innerHTML='<div class="empty">Scroll down to load the next 90 days…</div>';
   const showFeed=()=>{if(!feedReady){feedReady=true;renderFeed();}};

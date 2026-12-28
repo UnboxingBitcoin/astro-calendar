@@ -1470,7 +1470,7 @@ const SYN={Mercury:115.88,Venus:583.92,Mars:779.94,Jupiter:398.88,Saturn:378.09,
 const ANOM={Mercury:87.97,Venus:224.70,Earth:365.26,Mars:686.98,Jupiter:4332.6,Saturn:10759,Uranus:30688,Neptune:60182,Pluto:90560};
 const HMB=['Sun','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto','Rahu','Ketu'];
 let HOME=null,homeLoading=false,hpRange='5';
-const PERG={Sun:365.256,Mercury:365.256,Venus:365.256,Mars:686.98,Jupiter:4332.59,Saturn:10759.2,Uranus:30688.5,Neptune:60182,Pluto:90560,Rahu:-6798.38,Ketu:-6798.38};
+const PERG={Moon:27.3217,Sun:365.256,Mercury:365.256,Venus:365.256,Mars:686.98,Jupiter:4332.59,Saturn:10759.2,Uranus:30688.5,Neptune:60182,Pluto:90560,Rahu:-6798.38,Ketu:-6798.38};
 const INNERPAIR={'Mercury|Sun':57.94,'Sun|Venus':291.96,'Mercury|Venus':144.57};
 // how often two bodies meet again: Mercury and Venus keep pace with the Sun on average, so with an outer body they follow the Sun's cycle
 function pairCycle(p,q){const k=[p,q].sort().join('|');if(INNERPAIR[k])return INNERPAIR[k];return 1/Math.abs(1/PERG[p]-1/PERG[q]);}
@@ -1481,9 +1481,9 @@ function hmGap(e){
     case 'nak':return GEO[e.p]/27;
     case 'stn':return SYN[e.p];
     case 'orb':return e.p==='Moon'?27.55:ANOM[e.p];
-    case 'lun':case 'sap':return 29.53;
+    case 'lun':case 'sap':case 'qtr':return 29.53;
     case 'ecl':return 182.6;
-    case 'asp':return pairCycle(e.p,e.q);
+    case 'asp':return (e.a===0||e.a===180)?pairCycle(e.p,e.q):pairCycle(e.p,e.q)/2;   // squares, trines, sextiles come twice a cycle
   }
   return null;
 }
@@ -1504,11 +1504,19 @@ function hmEvery(e){
 function hmWanted(e){
   if(e.T==='ing')return e.p!=='Chiron'&&e.p!=='Ketu';   // both zodiacs, each labelled
   if(e.T==='stn')return e.p!=='Chiron';
-  if(e.T==='asp')return (e.a===0||e.a===180)&&HMB.includes(e.p)&&HMB.includes(e.q)&&!(e.a===180&&(e.q==='Rahu'||e.q==='Ketu'));
+  if(e.T==='asp'){
+    const nd=x=>x==='Rahu'||x==='Ketu';
+    if(e.p==='Moon'||e.q==='Moon'){const o=e.p==='Moon'?e.q:e.p;   // Moon: conjunction and opposition with every planet, Rahu and Ketu (Sun = new/full moon, listed already)
+      return HMB.includes(o)&&o!=='Sun'&&(e.a===0||(e.a===180&&!nd(o)));}
+    if(!HMB.includes(e.p)||!HMB.includes(e.q))return false;
+    if(nd(e.p)||nd(e.q))return e.a===0;                              // a node opposition is the other node's conjunction
+    return true;}                                                   // planets: all five aspects
   return e.T==='lun'||e.T==='ecl';
 }
 function hmEvents(f,t){ // f,t = IST dates, inclusive
   const out=EV.filter(e=>e.d>=f&&e.d<=t&&hmWanted(e));
+  EV.forEach(e=>{if(e.T==='asp'&&e.p==='Moon'&&e.q==='Sun'&&e.a===90&&e.d>=f&&e.d<=t){const el=((e.lt-e.lt2)%360+360)%360;
+    out.push(Object.assign({},e,{T:'qtr',x:el<180?'First':'Last'}));}});
   (D.orb||[]).forEach(o=>{if(o.d>=f&&o.d<=t&&o.p!=='Chiron')out.push(Object.assign({T:'orb'},o));});
   HOME.nak.forEach(([j,d,h,p,k,r])=>{if(d>=f&&d<=t)out.push({T:'nak',j,d,h,p,k,r});});
   HOME.sap.forEach(([j,d,h,x,j2,d2,h2])=>{if(d>=f&&d<=t)out.push({T:'sap',j,d,h,x,d2,h2});});
@@ -1519,7 +1527,8 @@ function hmKind(e){
     case 'ing':return (e.p==='Moon'?'Moon sign':e.p==='Rahu'?'Rahu/Ketu sign':'Sign change')+(e.z==='s'?' · Sidereal':' · Tropical');
     case 'nak':return 'Nakshatra';
     case 'stn':return e.r?'Retrograde':'Direct';
-    case 'asp':return e.q==='Rahu'||e.q==='Ketu'?'Rahu/Ketu':e.a===0?'Conjunction':'Opposition';
+    case 'asp':return (e.q==='Rahu'||e.q==='Ketu'?'Rahu/Ketu · ':'')+{0:'Conjunction',60:'Sextile',90:'Square',120:'Trine',180:'Opposition'}[e.a];
+    case 'qtr':return 'Quarter Moon';
     case 'orb':return e.k;
     case 'lun':return e.x+' Moon';
     case 'ecl':return 'Eclipse';
@@ -1536,7 +1545,8 @@ function hmText(e){
     case 'asp':{
       if(e.q==='Rahu')return `${PG[e.p]+V} ${e.p} conjunct Rahu <span class="sub">(opposite Ketu)</span>`;
       if(e.q==='Ketu')return `${PG[e.p]+V} ${e.p} conjunct Ketu <span class="sub">(opposite Rahu)</span>`;
-      return `${PG[e.p]+V} ${e.p} ${e.a===0?'conjunct':'opposite'} ${PG[e.q]+V} ${e.q}`;}
+      return `${PG[e.p]+V} ${e.p} ${VERB[e.a]} ${PG[e.q]+V} ${e.q}`;}
+    case 'qtr':return `${e.x==='First'?'First':'Last'} quarter Moon`;
     case 'orb':return e.p==='Moon'?`☽${V} Moon at ${e.k.toLowerCase()} <span class="sub">(${e.k==='Perigee'?'closest':'farthest'})</span>`:`${(PGX[e.p]||'')+V} ${e.p} at ${e.k.toLowerCase()}`;
     case 'lun':return e.x==='New'?'New Moon (Amavasya)':'Full Moon (Purnima)';
     case 'ecl':return `${e.k} ${e.x.toLowerCase()} eclipse`;
@@ -1552,7 +1562,7 @@ function hmDetail(e){
     case 'stn':x.push('at '+posHtml(lonOf(e)));break;
     case 'asp':x.push(e.q==='Rahu'||e.q==='Ketu'?'at '+posHtml(lonOf(e)):`${posHtml(lonOf(e))} / ${posHtml(lonOf(e,1))}`);break;
     case 'orb':x.push(e.p==='Moon'?e.km.toLocaleString('en-IN')+' km':e.r.toFixed(3)+' AU');break;
-    case 'lun':case 'ecl':x.push('at '+posHtml(lonOf(e)));break;
+    case 'lun':case 'ecl':case 'qtr':x.push('at '+posHtml(lonOf(e)));break;
     case 'sap':x.push(`until ${wday(e.d2)} ${+e.d2.slice(8)} ${MON[+e.d2.slice(5,7)-1]}, ${t12(e.h2)}`);break;
   }
   const ev=hmEvery(e);if(ev)x.push(ev);
@@ -1591,7 +1601,7 @@ function renderHome(){
   if(withPacks(pf,end,$('hn-list'),renderHome))return;
   $('hm-key').innerHTML='<b>Highlight</b> by how often the event comes round:'+
     [[1,'Over a year'],[2,'9–12 months'],[3,'6–9 months · eclipses'],[4,'35 days–6 months'],[5,'Under 35 days'],[0,'Moon sign change']].map(([l,t])=>`<span class="hm-r l${l}">${t}</span>`).join('')+
-    `<span class="note">Times IST. Every sign change is listed twice: sidereal (Vedic, Lahiri) and tropical (Western), each marked. Nakshatras are sidereal. Degrees follow the Sidereal/Tropical switch. Rahu/Ketu = mean node. Tabs above have each planet, retrogrades, perihelion and rare events in full.</span>`;
+    `<span class="note">Times IST. Aspects: all five between planets, conjunction and opposition for the Moon, Rahu and Ketu. Every sign change is listed twice: sidereal (Vedic, Lahiri) and tropical (Western), each marked. Nakshatras are sidereal. Degrees follow the Sidereal/Tropical switch. Rahu/Ketu = mean node. Tabs above have each planet, retrogrades, perihelion and rare events in full.</span>`;
   const up=hmEvents(today,end),past=hmEvents(pf,pt);
   $('hn-list').innerHTML=hmHtml(up,nj,today,true)||'<div class="empty">No events in this range.</div>';
   $('hn-meta').textContent=`${fmtDate(today)} → ${fmtDate(end)} · ${up.length} events`;
@@ -1611,7 +1621,8 @@ function calShort(e){
     case 'ing':return `${g(e.p)}→${e.z==='s'?VED[e.s]:SIGN3[e.s]}<sup>${e.z==='s'?'S':'T'}</sup>`;
     case 'nak':return `${g(e.p)} ${NAKS_S[e.k]}`;
     case 'stn':return `${g(e.p)}${e.r?'℞':' D'}`;
-    case 'asp':return `${g(e.p)}${e.a===0?'☌':'☍'}${g(e.q)}`;
+    case 'asp':return `${g(e.p)}${ASP[e.a][0]+V}${g(e.q)}`;
+    case 'qtr':return e.x==='First'?'◑ 1st quarter':'◐ Last quarter';
     case 'orb':return e.p==='Moon'?(e.k==='Perigee'?'☽ Perigee':'☽ Apogee'):`${g(e.p)} ${e.k==='Perihelion'?'Peri':'Aph'}`;
     case 'lun':return e.x==='New'?'● New Moon':'○ Full Moon';
     case 'ecl':return `◐ ${e.x} eclipse`;

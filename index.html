@@ -1733,7 +1733,7 @@ const SKWIN=[['1d','1 day',864e5],['1m','1 month',30.44*864e5],['1y','1 year',36
 const SKSTEP={'1d':3600e3,'1m':864e5,'1y':7*864e5,'5y':30.44*864e5,'all':365.25*864e5};
 const SKSTEPL={'1d':'1 hour','1m':'1 day','1y':'1 week','5y':'1 month','all':'1 year'};
 const SKTABS=[['0','Conjunction'],['180','Opposition'],['90','Square'],['120','Trine'],['60','Sextile'],['up','Coming up']];
-let skT=Date.now(),skWin='1m',skW0=0,skW1=0,skSel=null,skTab='up',skLive=true,skPlay=null,skRing=null,skInfoT=null,skWait=false,skAsp=[];
+let skDrag=false,skT=Date.now(),skWin='1m',skW0=0,skW1=0,skSel=null,skTab='up',skLive=true,skPlay=null,skRing=null,skInfoT=null,skWait=false,skAsp=[];
 const POSP={early:'pos-early.json',late:'pos-late.json'},PP={};
 function ensurePos(n){
   if(PP[n]&&PP[n].done)return Promise.resolve();if(PP[n]&&PP[n].p)return PP[n].p;
@@ -1829,7 +1829,7 @@ function renderSky(){
   if(need.length){if(!skWait){skWait=true;$('sk-c').innerHTML='<text class="sk-c2" y="4">Loading positions…</text>';
     Promise.all(need).then(()=>{skWait=false;renderSky();}).catch(e=>{skWait=false;$('sk-c').innerHTML=`<text class="sk-c2" y="4">Could not load (${esc(e.message)})</text>`;});}return;}
   if(skRing!==Z){$('sk-ring').innerHTML=skRingSvg();skRing=Z;}
-  const bar=$('sk-bar');if(document.activeElement!==bar||skPlay)bar.value=String(((skT-skW0)/(skW1-skW0)*1000).toFixed(1));
+  const bar=$('sk-bar');if(!skDrag||skPlay)bar.value=String(((skT-skW0)/(skW1-skW0)*1000).toFixed(1));
   $('sk-l0').textContent=skD(skW0);$('sk-l1').textContent=skD(skW1);
   const list=[];for(const b of SKB){const v=liveLon(b,skT,Z),sp=liveLon(b,skT+3600e3,'t'),s0=liveLon(b,skT-3600e3,'t');
     if(v===null||sp===null||s0===null){$('sk-c').innerHTML='<text class="sk-c2" y="4">No positions for this date</text>';return;}
@@ -1933,6 +1933,7 @@ function skInit(){
   $('sk-wins').innerHTML=SKWIN.map(([k,l])=>`<button class="chip" type="button" data-w="${k}">${l}</button>`).join('');
   $('sk-wins').querySelectorAll('button').forEach(b=>b.onclick=()=>{skStop();skSetWin(b.dataset.w);renderSky();});
   skSetWin(skWin);
+  $('sk-bar').addEventListener('pointerdown',()=>{skDrag=true;});['pointerup','pointercancel'].forEach(k=>window.addEventListener(k,()=>{skDrag=false;}));
   $('sk-bar').addEventListener('input',e=>{skStop();skT=skW0+(skW1-skW0)*(+e.target.value/1000);skLive=false;renderSky();});
   $('sk-play').onclick=()=>skPlay?skStop():skStart();
   $('sk-now').onclick=()=>{skStop();skSetWin(skWin,Date.now());skGo(Date.now(),1);};

@@ -1820,7 +1820,7 @@ function skStop(){if(skPlay){cancelAnimationFrame(skPlay.raf);skPlay=null;}$('sk
 function skStart(){
   if(skT>=skW1-(skW1-skW0)*0.002)skT=skW0;
   skLive=false;const rate=(skW1-skW0)/15000;let last=performance.now();
-  const step=now=>{const dt=Math.min(100,now-last);last=now;skT+=rate*dt;if(skT>=skW1){skT=skW1;renderSky();skStop();return;}renderSky();skPlay.raf=requestAnimationFrame(step);};
+  const step=now=>{const dt=Math.max(0,Math.min(100,now-last));last=Math.max(last,now);skT+=rate*dt;if(skT>=skW1){skT=skW1;renderSky();skStop();return;}renderSky();skPlay.raf=requestAnimationFrame(step);};
   skPlay={raf:requestAnimationFrame(step)};$('sk-play').textContent='❚❚ Pause';
 }
 function renderSky(){

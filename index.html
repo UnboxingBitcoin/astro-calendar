@@ -462,6 +462,55 @@ footer{border-top:2px solid var(--ink);padding:12px 0;color:var(--muted);font-si
   .ev .x{grid-column:1 / -1}
   nav{margin-left:0}
 }
+/* Sky wheel */
+.sk-wrap{max-width:560px;margin:0 auto;padding:8px 6px 0}
+#sk-wheel{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.sk-sg{stroke-width:1}
+.sk-sg.f-fire{fill:var(--fire-bg);stroke:var(--fire)}.sk-sg.f-earth{fill:var(--earth-bg);stroke:var(--earth)}.sk-sg.f-air{fill:var(--air-bg);stroke:var(--air)}.sk-sg.f-water{fill:var(--water-bg);stroke:var(--water)}
+.sk-gl{font:16px/1 var(--sans);text-anchor:middle;dominant-baseline:central}
+.sk-gl.t-fire{fill:var(--fire)}.sk-gl.t-earth{fill:var(--earth)}.sk-gl.t-air{fill:var(--air-text,#7A5C00)}.sk-gl.t-water{fill:var(--water)}
+.sk-nm{font:600 10px/1 var(--sans);fill:var(--ink);text-anchor:middle;dominant-baseline:central;letter-spacing:.02em}
+.sk-tk{stroke:var(--ink);stroke-width:.7;opacity:.5}
+.sk-nk{stroke:var(--muted);stroke-width:.7;stroke-dasharray:2 1.5}
+.sk-in{fill:none;stroke:var(--rule);stroke-width:1}
+.sk-lead{stroke-width:1.4;opacity:.85}
+.sk-p{cursor:pointer;outline:none}
+.sk-p circle{stroke:var(--ink);stroke-width:1.2}
+.sk-p.on circle{stroke-width:2.6}
+.sk-p:focus-visible circle{stroke:var(--alert);stroke-width:2.6}
+.sk-pg{font-weight:600;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.sk-rx{font:700 10px/1 var(--mono);fill:var(--alert);pointer-events:none}
+.sk-ln{stroke-width:1.4;opacity:.85}.sk-ln.a180,.sk-ln.a90{stroke:var(--fire)}.sk-ln.a120,.sk-ln.a60{stroke:var(--water)}.sk-ln.a60{stroke-dasharray:4 3}
+.sk-c1{font:600 14px/1 var(--sans);fill:var(--ink);text-anchor:middle}
+.sk-c2,.sk-c3{font:500 10px/1 var(--mono);fill:var(--muted);text-anchor:middle}
+.sk-c3{fill:var(--alert);font-weight:600}
+.sk-pos{display:flex;flex-wrap:wrap;gap:4px;padding:8px 10px;justify-content:center}
+.sk-pc{border:1px solid var(--rule);background:transparent;color:var(--ink);padding:3px 6px;font:500 12px/1.2 var(--mono);cursor:pointer}
+.sk-pc i{color:var(--alert);font-style:normal;font-weight:700}
+.sk-pc.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sk-time{padding:8px 12px 12px;border-top:1px solid var(--rule)}
+.sk-wins{display:flex;gap:6px;flex-wrap:wrap}
+#sk-bar{width:100%;margin:14px 0 4px;height:28px;accent-color:var(--alert);touch-action:none}
+.sk-lab{display:flex;justify-content:space-between;font:500 11px/1 var(--mono);color:var(--muted)}
+.sk-btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.sk-st{font:500 11px/1 var(--mono);color:var(--muted)}
+.sk-dl{font:500 12px/1 var(--sans);display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.sk-dl input{border:1px solid var(--ink);background:var(--paper);color:var(--ink);padding:3px 6px}
+.sk-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--rule)}
+.sk-tabs small{opacity:.7}
+.sk-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:7px 12px;border-bottom:1px solid var(--rule)}
+.sk-r.cl{box-shadow:inset 4px 0 0 var(--alert)}
+.sk-o{font:600 12px/1.4 var(--mono)}
+.sk-s{grid-column:1/-1;color:var(--muted);font-size:12px}
+.sk-an{font:600 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.sk-pf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;padding:10px 12px;margin:0}
+.sk-pf dt{color:var(--muted);font:600 11px/1.8 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.sk-pf dd{margin:0}
+.sk-dot{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;border:1px solid var(--ink);font-size:16px;vertical-align:middle}
+.sk-x{margin-left:auto}
+.sk-h3{margin:0;padding:8px 12px;border-top:1px solid var(--rule);font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.sk-note{padding:6px 12px}
+@media (max-width:640px){.sk-wrap{padding:4px 0 0}.sk-dl{margin-left:0}.sk-pc{font-size:11px;padding:3px 5px}}
 </style>
 </head>
 <body>
@@ -692,7 +741,7 @@ footer{border-top:2px solid var(--ink);padding:12px 0;color:var(--muted);font-si
       <span><b>Krishna Mukh</b><small>Astro calendar · IST</small></span>
     </a>
     <nav aria-label="Sections">
-      <a href="#home">Events</a><a href="#cal">Calendar</a><a href="#feed">90 Days</a><a href="#rare">Rare</a><a href="#planets">Planets</a><a href="#eclipses">Eclipses</a><a href="#retrogrades">Retrogrades</a><a href="#positions">Positions</a><a href="#orbits">Perihelion</a><a href="#method">Method</a>
+      <a href="#home">Events</a><a href="#sky">Sky</a><a href="#cal">Calendar</a><a href="#feed">90 Days</a><a href="#rare">Rare</a><a href="#planets">Planets</a><a href="#eclipses">Eclipses</a><a href="#retrogrades">Retrogrades</a><a href="#positions">Positions</a><a href="#orbits">Perihelion</a><a href="#method">Method</a>
     </nav>
     <div class="tools" style="display:flex;gap:8px;align-items:center"><div class="zod" role="group" aria-label="Zodiac">
       <button id="z-s" type="button" aria-pressed="true">Sidereal · Lahiri</button>
@@ -722,6 +771,28 @@ footer{border-top:2px solid var(--ink);padding:12px 0;color:var(--muted);font-si
       <div class="ph"><h2>Next 6 months</h2><span class="meta" id="hn-meta"></span></div>
       <div class="hm-key" id="hm-key"></div>
       <div id="hn-list" class="hm-list"></div>
+    </div>
+  </section>
+
+  <!-- SKY WHEEL -->
+  <section id="sec-sky" class="sec">
+    <div class="panel sk-main">
+      <div class="ph"><h2>Sky</h2><span class="meta" id="sk-meta"></span></div>
+      <div class="sk-wrap noswipe"><svg id="sk-wheel" viewBox="-204 -204 408 408" role="img" aria-label="Zodiac wheel with the position of every planet, Rahu and Ketu">
+        <g id="sk-ring"></g><g id="sk-lines"></g><g id="sk-lead"></g><g id="sk-c"></g><g id="sk-dots"></g></svg></div>
+      <div class="sk-pos noswipe" id="sk-pos"></div>
+      <div class="sk-time noswipe">
+        <div class="sk-wins" id="sk-wins" role="group" aria-label="Time window"></div>
+        <input type="range" id="sk-bar" min="0" max="1000" step="0.1" value="500" aria-label="Move through time">
+        <div class="sk-lab"><span id="sk-l0"></span><span id="sk-l1"></span></div>
+        <div class="sk-btns"><button class="chip" type="button" id="sk-prev" aria-label="Step back">◀</button><button class="chip" type="button" id="sk-play">▶ Play</button><button class="chip" type="button" id="sk-next" aria-label="Step forward">▶</button><span class="sk-st">step <b id="sk-step-l"></b></span><button class="chip" type="button" id="sk-now">Now</button><label class="sk-dl">Go to <input type="date" id="sk-date"></label></div>
+      </div>
+    </div>
+    <div class="panel" id="sk-planet" hidden></div>
+    <div class="panel">
+      <div class="ph"><h2>Aspects at this moment</h2><span class="meta" id="sk-ameta"></span></div>
+      <div class="sk-tabs" id="sk-tabs" role="group" aria-label="Aspect type"></div>
+      <div id="sk-alist"></div>
     </div>
   </section>
 
@@ -1591,7 +1662,7 @@ function loadHome(){
   if(HOME||homeLoading)return;homeLoading=true;
   const el=document.getElementById('d-home');
   (el?Promise.resolve(JSON.parse(el.textContent)):fetch('home.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}))
-  .then(a=>{HOME=a;homeLoading=false;renderHome();renderCal();})
+  .then(a=>{HOME=a;homeLoading=false;renderHome();renderCal();skInfo();})
   .catch(e=>{homeLoading=false;$('hn-list').innerHTML=`<div class="empty">Could not load the event list (${esc(e.message)}). Reload to try again.</div>`;});
 }
 function renderHome(){
@@ -1654,8 +1725,230 @@ function renderCal(){
 }
 function calShift(n){const t=new Date(calMonth+'-01T00:00:00Z');t.setUTCMonth(t.getUTCMonth()+n);calMonth=t.toISOString().slice(0,7);renderCal();}
 
+// ---- Sky wheel: every body on the zodiac ring, moved by a time bar ----
+const SKB=['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto','Rahu','Ketu'];
+const PCOL={Sun:['#E8892B','#fff'],Moon:['#E4E1DA','#1C1915'],Mercury:['#3E9A5C','#fff'],Venus:['#F3E6C4','#1C1915'],Mars:['#C0392B','#fff'],Jupiter:['#E9B820','#1C1915'],Saturn:['#2E3F66','#fff'],Uranus:['#3BA7A0','#fff'],Neptune:['#2F6DB5','#fff'],Pluto:['#6B4C8A','#fff'],Rahu:['#3A3A3A','#fff'],Ketu:['#8A7F70','#fff']};
+const SKY_MIN=Date.parse('1900-01-03T00:00:00Z'),SKY_MAX=Date.parse('2100-12-28T00:00:00Z');
+const SKWIN=[['1d','1 day',864e5],['1m','1 month',30.44*864e5],['1y','1 year',365.25*864e5],['5y','5 years',5*365.25*864e5],['all','1900–2100',0]];
+const SKSTEP={'1d':3600e3,'1m':864e5,'1y':7*864e5,'5y':30.44*864e5,'all':365.25*864e5};
+const SKSTEPL={'1d':'1 hour','1m':'1 day','1y':'1 week','5y':'1 month','all':'1 year'};
+const SKTABS=[['0','Conjunction'],['180','Opposition'],['90','Square'],['120','Trine'],['60','Sextile'],['up','Coming up']];
+let skT=Date.now(),skWin='1m',skW0=0,skW1=0,skSel=null,skTab='up',skLive=true,skPlay=null,skRing=null,skInfoT=null,skWait=false,skAsp=[];
+const POSP={early:'pos-early.json',late:'pos-late.json'},PP={};
+function ensurePos(n){
+  if(PP[n]&&PP[n].done)return Promise.resolve();if(PP[n]&&PP[n].p)return PP[n].p;
+  const p=(n==='late'?ensurePack('future'):Promise.resolve()).then(()=>fetch(POSP[n])).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+  .then(a=>{if(n==='early'){if(addDays(a.posStart,a.pos.length)===META.posStart){D.pos=a.pos.concat(D.pos);META.posStart=a.posStart;}}
+    else if(a.posStart===addDays(META.posStart,D.pos.length))D.pos=D.pos.concat(a.pos);
+    PP[n]={done:true};$('pos-date').min=META.posStart;})
+  .catch(e=>{PP[n]=null;throw e;});
+  PP[n]={p};return p;
+}
+function skNeed(a,b){const n=[],d0=istDate(new Date(a-4*864e5)),d1=istDate(new Date(b+4*864e5));
+  if(d0<META.posStart&&!(PP.early&&PP.early.done))n.push(ensurePos('early'));
+  if(d1>META.coreTo&&!(PK.future&&PK.future.done))n.push(ensurePack('future'));
+  if(d1>'2040-12-28'&&!(PP.late&&PP.late.done))n.push(ensurePos('late'));
+  return n;}
+function skXY(L,R){const a=L*Math.PI/180;return [+(-R*Math.cos(a)).toFixed(2),+(R*Math.sin(a)).toFixed(2)];}
+function skArc(L0,L1,R0,R1){const a=skXY(L0,R1),b=skXY(L1,R1),c=skXY(L1,R0),d=skXY(L0,R0);
+  return `M${a}A${R1} ${R1} 0 0 0 ${b}L${c}A${R0} ${R0} 0 0 1 ${d}Z`;}
+function skRingSvg(){
+  let s='';
+  for(let i=0;i<12;i++){const el=ELEM[i%4],m=i*30+15,g=skXY(m,189),t=skXY(m,175);let rot=((m-90)%360+360)%360;if(rot>90&&rot<270)rot-=180;
+    s+=`<path class="sk-sg f-${el}" d="${skArc(i*30,i*30+30,164,200)}"/><text class="sk-gl t-${el}" x="${g[0]}" y="${g[1]}">${SGL[i]+V}</text><text class="sk-nm" x="${t[0]}" y="${t[1]}" transform="rotate(${rot} ${t[0]} ${t[1]})">${Z==='s'?VED[i]:SIGNS[i]}</text>`;}
+  for(let d=0;d<360;d+=5){if(d%30===0)continue;const a=skXY(d,164),b=skXY(d,d%10===0?157:160);s+=`<line class="sk-tk" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;}
+  if(Z==='s')for(let k=0;k<27;k++){const a=skXY(k*40/3,157),b=skXY(k*40/3,150);s+=`<line class="sk-nk" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;}
+  return s+'<circle class="sk-in" r="62"/>';
+}
+function skAllowed(p,q,a){const nd=x=>x==='Rahu'||x==='Ketu';
+  if(nd(p)&&nd(q))return false;
+  if(p==='Moon'||q==='Moon')return a===0||(a===180&&!nd(p)&&!nd(q));
+  if(nd(p)||nd(q))return a===0;
+  return true;}
+function skOrb(p,q,a){return p==='Moon'||q==='Moon'?10:a===0||a===180?8:a===60?4:6;}
+function skH(a,s){return a===0?s:a===180?wrapd(s-180):Math.abs(s)-a;}
+function skLons(ms,z){const o={};for(const b of SKB){const v=liveLon(b,ms,z);if(v===null)return null;o[b]=v;}return o;}
+function skAspects(ms){
+  const L=skLons(ms,'t'),L2=skLons(ms+3600e3,'t');if(!L||!L2)return [];
+  const out=[];
+  for(let i=0;i<SKB.length;i++)for(let j=i+1;j<SKB.length;j++){const p=SKB[i],q=SKB[j],s=wrapd(L[p]-L[q]),s2=wrapd(L2[p]-L2[q]);
+    for(const a of [0,180,90,120,60]){if(!skAllowed(p,q,a))continue;const h=skH(a,s);
+      if(Math.abs(h)<=skOrb(p,q,a))out.push({p,q,a,dev:Math.abs(h),cl:Math.abs(skH(a,s2))<Math.abs(h)});}}
+  return out;
+}
+function skRoot(p,q,a,ms,dir){
+  const fast=p==='Moon'||q==='Moon',step=(fast?0.1:1)*864e5*dir,lim=fast?60:800;
+  const H=t=>{const x=liveLon(p,t,'t'),y=liveLon(q,t,'t');return x===null||y===null?null:skH(a,wrapd(x-y));};
+  let t0=ms,h0=H(t0);if(h0===null)return null;
+  for(let k=0;k<lim;k++){const t1=t0+step,h1=H(t1);if(h1===null)return null;
+    if((h0<0)!==(h1<0)&&Math.abs(h0-h1)<60){let lo=t0,hi=t1,hl=h0;
+      for(let n=0;n<34;n++){const m=(lo+hi)/2,hm=H(m);if(hm===null)break;if((hm<0)===(hl<0)){lo=m;hl=hm;}else hi=m;}
+      return (lo+hi)/2;}
+    t0=t1;h0=h1;}
+  return null;
+}
+function skDT(ms,yr){const p=istParts(new Date(ms));return `${WD[p.w]} ${p.d} ${MON[p.m-1]}${yr?' '+p.y:''}, ${p.H%12||12}:${pad(p.M)} ${p.H<12?'AM':'PM'}`;}
+function skD(ms){const p=istParts(new Date(ms));return `${p.d} ${MON[p.m-1]} ${p.y}`;}
+function skRel(ms,base){const d=(ms-base)/864e5,a=Math.abs(d),f=x=>String(Math.round(x*10)/10);let t;
+  if(a<1/48)return 'now';
+  if(a<1){const h=Math.round(a*24);t=h<1?Math.round(a*1440)+' min':h+(h===1?' hour':' hours');}
+  else if(a<60){const n=Math.round(a);t=n+(n===1?' day':' days');}
+  else if(a<730)t=f(a/30.44)+' months';else t=f(a/365.25)+' years';
+  return d>0?'in '+t:t+' ago';}
+function skDeg(lon){const p=degStr(lon);return `${p.txt} ${Z==='s'?VED[p.s]:SIGNS[p.s]}`;}
+function skPlace(list){
+  const lv=[136,112,88],out=[],sorted=list.slice().sort((a,b)=>a.v-b.v);
+  for(const p of sorted){const r=p.b===skSel?19:13;let R=lv[lv.length-1];
+    for(const r0 of lv){if(!out.some(q=>q.R===r0&&Math.abs(wrapd(q.v-p.v))<((r+(q.b===skSel?19:13)+3)/r0)*180/Math.PI)){R=r0;break;}}
+    p.R=R;p.r=r;out.push(p);}
+  return out;
+}
+function skSetWin(w,anchor){
+  skWin=w;const W=SKWIN.find(x=>x[0]===w)[2];
+  if(w==='all'){skW0=SKY_MIN;skW1=SKY_MAX;}
+  else{const c=anchor===undefined?skT:anchor;skW0=c-W/2;skW1=c+W/2;
+    if(skW0<SKY_MIN){skW0=SKY_MIN;skW1=SKY_MIN+W;}if(skW1>SKY_MAX){skW1=SKY_MAX;skW0=SKY_MAX-W;}}
+  $('sk-wins').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w));
+  $('sk-step-l').textContent=SKSTEPL[w];
+}
+function skGo(ms,live){
+  skT=Math.min(SKY_MAX,Math.max(SKY_MIN,ms));skLive=!!live;
+  if(skT<skW0||skT>skW1)skSetWin(skWin);
+  renderSky();
+}
+function skStop(){if(skPlay){cancelAnimationFrame(skPlay.raf);skPlay=null;}$('sk-play').textContent='▶ Play';}
+function skStart(){
+  if(skT>=skW1-(skW1-skW0)*0.002)skT=skW0;
+  skLive=false;const rate=(skW1-skW0)/15000;let last=performance.now();
+  const step=now=>{const dt=Math.min(100,now-last);last=now;skT+=rate*dt;if(skT>=skW1){skT=skW1;renderSky();skStop();return;}renderSky();skPlay.raf=requestAnimationFrame(step);};
+  skPlay={raf:requestAnimationFrame(step)};$('sk-play').textContent='❚❚ Pause';
+}
+function renderSky(){
+  if(!$('sk-wheel'))return;
+  const need=skNeed(skW0,skW1);
+  if(need.length){if(!skWait){skWait=true;$('sk-c').innerHTML='<text class="sk-c2" y="4">Loading positions…</text>';
+    Promise.all(need).then(()=>{skWait=false;renderSky();}).catch(e=>{skWait=false;$('sk-c').innerHTML=`<text class="sk-c2" y="4">Could not load (${esc(e.message)})</text>`;});}return;}
+  if(skRing!==Z){$('sk-ring').innerHTML=skRingSvg();skRing=Z;}
+  const bar=$('sk-bar');if(document.activeElement!==bar||skPlay)bar.value=String(((skT-skW0)/(skW1-skW0)*1000).toFixed(1));
+  $('sk-l0').textContent=skD(skW0);$('sk-l1').textContent=skD(skW1);
+  const list=[];for(const b of SKB){const v=liveLon(b,skT,Z),sp=liveLon(b,skT+3600e3,'t'),s0=liveLon(b,skT-3600e3,'t');
+    if(v===null||sp===null||s0===null){$('sk-c').innerHTML='<text class="sk-c2" y="4">No positions for this date</text>';return;}
+    list.push({b,v,spd:wrapd(sp-s0)*12});}
+  const pl=skPlace(list);let lead='',dots='';
+  for(const p of pl){const [x,y]=skXY(p.v,p.R),[ax,ay]=skXY(p.v,164),[bx,by]=skXY(p.v,p.R+p.r+1),c=PCOL[p.b],rx=p.spd<0&&p.b!=='Rahu'&&p.b!=='Ketu';
+    lead+=`<line class="sk-lead" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${c[0]}"/>`;
+    dots+=`<g class="sk-p${p.b===skSel?' on':''}" data-b="${p.b}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${p.b}, ${skDeg(p.v)}${rx?', retrograde':''}"><circle r="${p.r}" fill="${c[0]}"/><text class="sk-pg" fill="${c[1]}" style="font-size:${p.b===skSel?20:14}px">${PG[p.b]+V}</text>${rx?`<text class="sk-rx" x="${p.r-3}" y="${p.r+4}">R</text>`:''}</g>`;}
+  skAsp=skAspects(skT);
+  const P={};list.forEach(x=>P[x.b]=x.v);
+  const show=skSel?skAsp.filter(x=>x.p===skSel||x.q===skSel):skAsp.filter(x=>skTab==='up'?x.cl:String(x.a)===skTab);
+  $('sk-lines').innerHTML=show.filter(x=>x.a!==0).map(x=>{const a=skXY(P[x.p],62),b=skXY(P[x.q],62);return `<line class="sk-ln a${x.a}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;}).join('');
+  $('sk-lead').innerHTML=lead;$('sk-dots').innerHTML=dots;
+  const now=Date.now(),p=istParts(new Date(skT));
+  $('sk-c').innerHTML=`<text class="sk-c1" y="-10">${p.d} ${MON[p.m-1]} ${p.y}</text><text class="sk-c2" y="8">${p.H%12||12}:${pad(p.M)} ${p.H<12?'AM':'PM'} IST</text><text class="sk-c3" y="24">${skLive?'now':skRel(skT,now)}</text>`;
+  $('sk-meta').textContent=(Z==='s'?'Sidereal · Lahiri':'Tropical')+' · '+skDT(skT,1)+' IST';
+  $('sk-pos').innerHTML=SKB.map(b=>{const x=list.find(y=>y.b===b),rx=x.spd<0&&b!=='Rahu'&&b!=='Ketu',d=degStr(x.v);
+    return `<button type="button" class="sk-pc${b===skSel?' on':''}" data-b="${b}" aria-pressed="${b===skSel}"><b>${PG[b]+V}</b> ${SGL[d.s]+V} ${Math.floor(x.v%30)}°${rx?' <i>R</i>':''}</button>`;}).join('');
+  clearTimeout(skInfoT);skInfoT=setTimeout(skInfo,skPlay?400:120);
+}
+function skPairTxt(x){
+  if(x.q==='Rahu'||x.q==='Ketu')return `${PG[x.p]+V} ${x.p} <span class="ag ag0">${ASP[0][0]+V}</span> ${PG[x.q]+V} ${x.q} <span class="sub">(opposite ${x.q==='Rahu'?'Ketu':'Rahu'})</span>`;
+  const nm=x.p==='Sun'&&x.q==='Moon'?(x.a===0?' <span class="sub">(New Moon)</span>':x.a===180?' <span class="sub">(Full Moon)</span>':''):'';
+  return `${PG[x.p]+V} ${x.p} <span class="ag ag${x.a}">${ASP[x.a][0]+V}</span> ${PG[x.q]+V} ${x.q}${nm}`;
+}
+function skInfo(){
+  if(!$('sk-alist')||skWait)return;
+  const base=skT,rows=skAsp.map(x=>{let ex=skRoot(x.p,x.q,x.a,base,x.cl?1:-1);
+    if(ex!==null){const jd=ex/864e5+2440587.5,k=[x.p,x.q].sort().join('|');   // use the site's own exact time where it has one
+      for(let i=Math.max(0,lowerBound(jd-1.5));i<EV.length&&EV[i].j<jd+1.5;i++){const e=EV[i];if(e.T==='asp'&&e.a===x.a&&[e.p,e.q].sort().join('|')===k){ex=(e.j-2440587.5)*864e5;break;}}}
+    return Object.assign({},x,{ex});});
+  const cnt={};rows.forEach(x=>{cnt[x.a]=(cnt[x.a]||0)+1;});const up=rows.filter(x=>x.cl);
+  $('sk-tabs').innerHTML=SKTABS.map(([k,l])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${skTab===k}">${l} <small>${k==='up'?up.length:(cnt[k]||0)}</small></button>`).join('');
+  let sel=skTab==='up'?up.sort((a,b)=>(a.ex??Infinity)-(b.ex??Infinity)):rows.filter(x=>String(x.a)===skTab).sort((a,b)=>a.dev-b.dev);
+  const orbT=x=>{const d=Math.floor(x.dev),m=Math.min(59,Math.round((x.dev-d)*60));return `${d}°${pad(m)}′`;};
+  $('sk-alist').innerHTML=sel.length?sel.map(x=>{
+    const st=x.ex===null?(x.cl?'closing · not exact for a long while':'separating'):x.cl?`closing · exact ${skDT(x.ex,1)} · ${skRel(x.ex,base)}`:`separating · was exact ${skDT(x.ex,1)} · ${skRel(x.ex,base)}`;
+    return `<div class="sk-r${x.cl?' cl':''}"><span class="sk-a">${skTab==='up'?`<span class="sk-an">${ASPN[x.a]}</span> `:''}${skPairTxt(x)}</span><span class="sk-o">${orbT(x)}</span><span class="sk-s">${st}</span></div>`;}).join('')
+    :`<div class="empty">${skTab==='up'?'No aspect is closing in right now.':'No '+ASPN[skTab].toLowerCase()+' within orb at this moment.'}</div>`;
+  $('sk-ameta').textContent=`orb: 8° conjunction and opposition, 6° square and trine, 4° sextile, 10° for the Moon`;
+  skCard();
+}
+const ASPN={0:'Conjunction',60:'Sextile',90:'Square',120:'Trine',180:'Opposition'};
+function skNext(b,jd,n){
+  const out=[],match=e=>b==='Ketu'?((e.T==='ing'&&e.p==='Rahu')||(e.T==='asp'&&e.q==='Ketu')):(e.p===b||e.q===b);
+  for(let k=lowerBound(jd);k<EV.length&&out.length<60;k++){const e=EV[k];
+    if(((e.T==='ing'||e.T==='stn'||e.T==='asp')&&match(e)&&hmWanted(e))||((b==='Sun'||b==='Moon')&&(e.T==='lun'||e.T==='ecl')))out.push(e);}
+  if(HOME)HOME.nak.forEach(([j,d,h,p,k,r])=>{if(p===b&&j>jd&&out.length<200)out.push({T:'nak',j,d,h,p,k,r});});
+  (D.orb||[]).forEach(o=>{if(o.p===b&&o.j>jd)out.push(Object.assign({T:'orb'},o));});
+  return out.sort((x,y)=>x.j-y.j).slice(0,n);
+}
+
+// events for one body worked out from the daily positions (used outside 2023-2040)
+function skCompute(b,ms,n){
+  const fast=b==='Moon'?0.1:['Sun','Mercury','Venus','Mars'].includes(b)?0.5:1,step=fast*864e5,lim=b==='Moon'?12*864e5:4*365.25*864e5;
+  const nd=b==='Rahu'||b==='Ketu',ib=b==='Ketu'?'Rahu':b;
+  const others=SKB.filter(q=>q!==b);
+  const st=t=>{const L={};for(const x of SKB){const v=liveLon(x,t,'t');if(v===null)return null;L[x]=v;}
+    const ay=liveLon('Sun',t,'t')-liveLon('Sun',t,'s'),v=L[b],vs=((v-ay)%360+360)%360,ri=L[ib],ris=((ri-ay)%360+360)%360;
+    const a=liveLon(b,t+3600e3,'t');const o={st:Math.floor(ri/30),ss:Math.floor(ris/30),nk:Math.floor(vs/(40/3)),r:nd?1:(wrapd(a-v)<0?1:0),lt:v,ls:vs,L};
+    for(const q of others)for(const k of [0,180,90,120,60])if(skAllowed(b,q,k)){const h=skH(k,wrapd(v-L[q]));o['a'+q+k]=h;}
+    return o;};
+  const out=[],mk=(t,o)=>{const p=istParts(new Date(t));return Object.assign({j:t/864e5+2440587.5,d:`${p.y}-${pad(p.m)}-${pad(p.d)}`,h:`${pad(p.H)}:${pad(p.M)}`},o);};
+  const bis=(t0,t1,f)=>{const v0=f(st(t0));for(let k=0;k<26;k++){const m=(t0+t1)/2,x=st(m);if(!x)break;if(f(x)===v0)t0=m;else t1=m;}return (t0+t1)/2;};
+  let t0=ms,s0=st(t0);if(!s0)return out;
+  while(out.length<n*3&&t0<ms+lim){const t1=t0+step,s1=st(t1);if(!s1)break;
+    if(s1.st!==s0.st){const t=bis(t0,t1,x=>x.st),r=s1.r;out.push(mk(t,{T:'ing',p:ib,z:'t',s:s1.st,r:ib==='Rahu'?true:!!r}));}
+    if(s1.ss!==s0.ss){const t=bis(t0,t1,x=>x.ss),r=s1.r;out.push(mk(t,{T:'ing',p:ib,z:'s',s:s1.ss,r:ib==='Rahu'?true:!!r}));}
+    if(b!=='Moon'&&s1.nk!==s0.nk)out.push(mk(bis(t0,t1,x=>x.nk),{T:'nak',p:b,k:s1.nk,r:!!s1.r&&!nd}));
+    if(!nd&&b!=='Sun'&&b!=='Moon'&&s1.r!==s0.r){const t=bis(t0,t1,x=>x.r);out.push(mk(t,{T:'stn',p:b,r:!!s1.r,lt:s1.lt,ls:s1.ls}));}
+    for(const q of others)for(const k of [0,180,90,120,60]){const key='a'+q+k;if(!(key in s1))continue;const h0=s0[key],h1=s1[key];
+      if((h0<0)!==(h1<0)&&Math.abs(h0-h1)<60){const t=bis(t0,t1,x=>x[key]<0),x=st(t)||s1;
+        const qn=q==='Rahu'||q==='Ketu',e=nd?{p:q,q:b}:{p:b,q};
+        out.push(mk(t,Object.assign({T:'asp',a:k,lt:x.L[e.p],ls:((x.L[e.p]-(x.lt-x.ls))%360+360)%360,lt2:x.L[e.q],ls2:((x.L[e.q]-(x.lt-x.ls))%360+360)%360},e)));}}
+    t0=t1;s0=s1;}
+  if(b==='Sun'||b==='Moon')EV.forEach(e=>{if((e.T==='ecl')&&e.j>ms/864e5+2440587.5&&e.j<(ms+lim)/864e5+2440587.5)out.push(e);});
+  return out.sort((x,y)=>x.j-y.j).slice(0,n);
+}
+function skCard(){
+  const box=$('sk-planet');if(!skSel){box.hidden=true;return;}
+  box.hidden=false;const b=skSel,v=liveLon(b,skT,Z),vs=liveLon(b,skT,'s'),vt=liveLon(b,skT,'t');if(v===null)return;
+  const s1=liveLon(b,skT+3600e3,'t'),s0=liveLon(b,skT-3600e3,'t'),spd=wrapd(s1-s0)*12,rx=spd<0&&b!=='Rahu'&&b!=='Ketu';
+  const nk=Math.floor(vs/(40/3)),jd=skT/864e5+2440587.5,ds=istDate(new Date(skT));
+  let evs='';
+  const outside=ds<META.fullFrom||ds>addDays(META.fullTo,-200);
+  if(!outside&&!HOME){loadHome();evs='<div class="empty">Loading events…</div>';}
+  if(!evs){const L=outside?skCompute(b,skT,10):skNext(b,jd,10);
+    evs=L.length?L.map(e=>`<div class="hm-r l${hmLevel(e)}"><span class="hm-t">${+e.d.slice(8)} ${MON[+e.d.slice(5,7)-1]} ${e.d.slice(0,4)}<br>${e.h?t12(e.h):''}</span><span class="hm-k">${hmKind(e)}</span><span class="hm-e">${hmText(e)}</span><span class="hm-d">${skRel((e.j-2440587.5)*864e5,skT)}</span></div>`).join(''):'<div class="empty">No events found after this date.</div>';
+    if(outside)evs+='<div class="note sk-note">Outside 2023–2040 these times are worked out from daily positions: aspects and sign changes to within minutes, stations to within about a day.</div>';}
+  const c=PCOL[b];
+  box.innerHTML=`<div class="ph"><h2><span class="sk-dot" style="background:${c[0]};color:${c[1]}">${PG[b]+V}</span> ${b}${rx?' <span class="rxs">℞</span>':''}</h2><span class="meta">${skDT(skT,1)} IST</span><button class="chip sk-x" type="button" id="sk-close" aria-label="Close">✕</button></div>
+    <dl class="sk-pf"><dt>Sidereal</dt><dd>${(()=>{const p=degStr(vs);return `${p.txt} <span class="sg e-${ELEM[p.s%4]}">${SGL[p.s]+V} ${VED[p.s]}</span> <span class="sub">(${SIGNS[p.s]})</span>`;})()}</dd><dt>Tropical</dt><dd>${(()=>{const p=degStr(vt);return `${p.txt} <span class="sg e-${ELEM[p.s%4]}">${SGL[p.s]+V} ${SIGNS[p.s]}</span>`;})()}</dd>
+    <dt>Nakshatra</dt><dd>${NAKS[nk]} <span class="sub">· no. ${nk+1} of 27 · lord ${NAKL[nk%9]}</span></dd>
+    <dt>Speed</dt><dd>${Math.abs(spd)<0.1?Math.abs(spd*60).toFixed(1)+'′':Math.abs(spd).toFixed(2)+'°'} a day${b==='Rahu'||b==='Ketu'?' · always backwards (mean node)':rx?' · retrograde':Math.abs(spd)<0.02?' · nearly stationary':' · direct'}</dd></dl>
+    <h3 class="sk-h3">Next events after this moment</h3><div class="hm-list">${evs}</div>`;
+  $('sk-close').onclick=()=>{skSel=null;renderSky();};
+}
+function skPick(b){skSel=skSel===b?null:b;renderSky();
+  if(skSel){const c=$('sk-planet');requestAnimationFrame(()=>{const r=c.getBoundingClientRect();if(r.top>innerHeight-80)window.scrollBy({top:Math.min(r.top-innerHeight+260,r.top-80),behavior:'smooth'});});}}
+function skInit(){
+  $('sk-wins').innerHTML=SKWIN.map(([k,l])=>`<button class="chip" type="button" data-w="${k}">${l}</button>`).join('');
+  $('sk-wins').querySelectorAll('button').forEach(b=>b.onclick=()=>{skStop();skSetWin(b.dataset.w);renderSky();});
+  skSetWin(skWin);
+  $('sk-bar').addEventListener('input',e=>{skStop();skT=skW0+(skW1-skW0)*(+e.target.value/1000);skLive=false;renderSky();});
+  $('sk-play').onclick=()=>skPlay?skStop():skStart();
+  $('sk-now').onclick=()=>{skStop();skSetWin(skWin,Date.now());skGo(Date.now(),1);};
+  $('sk-prev').onclick=()=>{skStop();skGo(skT-SKSTEP[skWin]);};
+  $('sk-next').onclick=()=>{skStop();skGo(skT+SKSTEP[skWin]);};
+  $('sk-date').min='1900-01-03';$('sk-date').max='2100-12-28';
+  $('sk-date').onchange=()=>{const v=$('sk-date').value;if(!v)return;skStop();const ms=Date.parse(v+'T06:30:00Z');skSetWin(skWin,ms);skGo(ms);};
+  const pick=e=>{const g=e.target.closest('[data-b]');if(g)skPick(g.dataset.b);};
+  $('sk-dots').addEventListener('click',pick);$('sk-pos').addEventListener('click',pick);
+  $('sk-dots').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e);}});
+  $('sk-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;skTab=b.dataset.k;if(skSel){skSel=null;}renderSky();skInfo();});
+  setInterval(()=>{if(skLive&&!skPlay&&curSec==='sky'){skT=Date.now();if(skT>skW1)skSetWin(skWin);renderSky();}},60000);
+}
+
 // ---- routing ----
-const SECS=['home','cal','feed','rare','planets','eclipses','retrogrades','positions','orbits','method'];
+const SECS=['home','sky','cal','feed','rare','planets','eclipses','retrogrades','positions','orbits','method'];
 let curSec=null,swipeDir=0;
 function route(){
   const h=(location.hash||'#home').slice(1),cur=SECS.includes(h)?h:'home';
@@ -1667,6 +1960,7 @@ function route(){
   {const top=document.querySelector('main').offsetTop-4;if(curSec&&cur!==curSec&&window.scrollY>top)window.scrollTo(0,top);}
   curSec=cur;
   if(cur==='rare')renderRare();
+  if(cur==='sky')renderSky();
 }
 // swipe left / right: the page follows your finger, then slides to the next tab
 let swipeAnim=false;
@@ -1679,7 +1973,7 @@ let swipeAnim=false;
   const set=(t,o,tr)=>{el.style.transition=tr||'none';el.style.transform=t;el.style.opacity=o;};
   const clear=n=>{n.style.transition='';n.style.transform='';n.style.opacity='';n.style.willChange='';};
   main.addEventListener('touchstart',e=>{
-    if(e.touches.length!==1){tracking=false;return;}
+    if(e.touches.length!==1||e.target.closest('.noswipe')){tracking=false;return;}
     const t=e.touches[0];x0=lx=t.clientX;y0=t.clientY;lt=performance.now();v=0;axis=null;drag=false;tracking=true;
     sc=scroller(e.target);el=$('sec-'+(curSec||'home'));w=main.clientWidth||window.innerWidth;
   },{passive:true});
@@ -1716,7 +2010,7 @@ let swipeAnim=false;
   main.addEventListener('touchcancel',()=>{if(drag&&el){set('translateX(0)','1','transform .25s ease-out,opacity .25s');const c=el;setTimeout(()=>clear(c),260);}tracking=false;drag=false;},{passive:true});
 })();
 let feedReady=false;
-function renderAll(){renderHome();if(HOME)renderCal();renderBoard();renderTicker();if(feedReady)renderFeed();renderPlanet();renderEclipses();if(RARE)renderRare();renderRetro();renderPositions();renderOrbits();}
+function renderAll(){renderHome();renderSky();if(HOME)renderCal();renderBoard();renderTicker();if(feedReady)renderFeed();renderPlanet();renderEclipses();if(RARE)renderRare();renderRetro();renderPositions();renderOrbits();}
 function setZ(z){Z=z;try{localStorage.setItem('skyops-z',z);}catch(e){}$('z-s').setAttribute('aria-pressed',z==='s');$('z-t').setAttribute('aria-pressed',z==='t');renderAll();}
 
 Promise.resolve().then(()=>JSON.parse(document.getElementById('d-data').textContent)).then(data=>{
@@ -1737,7 +2031,7 @@ Promise.resolve().then(()=>JSON.parse(document.getElementById('d-data').textCont
   $('pos-today').onclick=()=>{$('pos-date').value=istDate(new Date());renderPositions();};
   $('cal-prev').onclick=()=>calShift(-1);$('cal-next').onclick=()=>calShift(1);$('cal-today').onclick=()=>{const t=istDate(new Date());calMonth=t.slice(0,7);calDay=t;renderCal();};
   $('hp-range').onchange=()=>{hpRange=$('hp-range').value;renderHome();};
-  renderFeedFilters();renderPlPick();setZ(Z);route();
+  renderFeedFilters();renderPlPick();skInit();setZ(Z);route();
   $('feed').innerHTML='<div class="empty">Scroll down to load the next 90 days…</div>';
   const showFeed=()=>{if(!feedReady){feedReady=true;renderFeed();}};
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();showFeed();}},{rootMargin:'200px'});io.observe($('feed'));}
